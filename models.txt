@@ -1,0 +1,11 @@
+-- Enable pgcrypto for security
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
+-- Users table
+CREATE TABLE users (id SERIAL PRIMARY KEY,email TEXT UNIQUE,password_hash TEXT,created_at TIMESTAMPTZ DEFAULT now());
+
+-- Chat sessions table
+CREATE TABLE chat_sessions (id SERIAL PRIMARY KEY,user_id TEXT,started_at TIMESTAMPTZ DEFAULT now(),expires_at TIMESTAMPTZ);
+
+-- Conversations table
+CREATE TABLE conversations (id SERIAL PRIMARY KEY,user_id TEXT,session_id INT REFERENCES chat_sessions(id),created_at TIMESTAMPTZ DEFAULT now(),content TEXT -- encrypted JSON);
